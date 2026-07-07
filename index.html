@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayur G — Product Analyst | Pricing & Data Analytics</title>
+<meta name="description" content="Portfolio of Mayur G, Product Analyst specializing in pricing operations, SQL, Power BI and data-driven decision making.">
+
+<!-- Google Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (data/metrics) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================
+     DESIGN TOKENS
+     Theme: "Pricing Ledger" — a dark, disciplined
+     scorecard aesthetic built for a pricing &
+     product analyst. Numbers are treated as the
+     hero material, set in mono type like a live
+     dashboard readout.
+     ============================================ */
+  :root{
+    --bg:            #12161A;   /* deep charcoal, faint blue-green cast */
+    --bg-soft:       #171C21;
+    --surface:       #1B2126;
+    --surface-hi:    #232A30;
+    --border:        #2B3339;
+    --text:          #E9EDEF;
+    --text-muted:    #9AA7AC;
+    --text-faint:    #64717677;
+    --accent:        #7FA98E;   /* muted forest/sage green */
+    --accent-hi:     #9BC2A6;
+    --accent-2:      #6E8CAE;   /* slate blue, secondary accent */
+    --accent-gold:   #C9A667;   /* ledger-gold, used sparingly for metrics */
+    --radius:        10px;
+    --maxw:          1120px;
+    --shadow:        0 20px 60px -20px rgba(0,0,0,0.55);
+  }
+
+  [data-theme="light"]{
+    --bg:            #F3F1EB;
+    --bg-soft:       #ECE9E1;
+    --surface:       #FFFFFF;
+    --surface-hi:    #F7F5EF;
+    --border:        #DEDACE;
+    --text:          #1D2225;
+    --text-muted:    #565F63;
+    --text-faint:    #8D948F;
+    --accent:        #3F6B52;
+    --accent-hi:     #2E543F;
+    --accent-2:      #3C587A;
+    --accent-gold:   #96773A;
+    --shadow:        0 20px 60px -25px rgba(30,30,20,0.25);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', -apple-system, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    transition:background .35s ease, color .35s ease;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', 'Inter', sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+    color:var(--text);
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  img{ max-width:100%; display:block; }
+  section{ padding:96px 0; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+  :focus-visible{
+    outline:2px solid var(--accent-hi);
+    outline-offset:3px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------------- NAV ---------------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 28px;
+    height:68px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:baseline; gap:10px;
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:17px;
+  }
+  .brand .dot{ color:var(--accent); }
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-links a{
+    font-size:14px; color:var(--text-muted); font-weight:500;
+    position:relative; padding:4px 0; transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px;
+    background:var(--accent); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .theme-toggle{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--border); background:var(--surface);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--text-muted); transition:border-color .2s ease, color .2s ease;
+  }
+  .theme-toggle:hover{ border-color:var(--accent); color:var(--accent); }
+  .theme-toggle svg{ width:17px; height:17px; }
+  .nav-toggle-mobile{ display:none; background:none; border:none; color:var(--text); cursor:pointer; }
+
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed; top:68px; left:0; right:0; bottom:0;
+      background:var(--bg); flex-direction:column; justify-content:flex-start;
+      padding:36px 28px; gap:26px; transform:translateX(100%);
+      transition:transform .3s ease; border-top:1px solid var(--border);
+    }
+    .nav-links.open{ transform:translateX(0); }
+    .nav-links a{ font-size:18px; }
+    .nav-toggle-mobile{ display:block; }
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    padding:172px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(600px 320px at 85% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      radial-gradient(500px 300px at -5% 10%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.25fr 0.9fr; gap:60px; align-items:end;
+    position:relative;
+  }
+  .hero h1{
+    font-size:clamp(34px, 4.6vw, 58px);
+    font-weight:600; line-height:1.08;
+  }
+  .hero h1 .accent-word{ color:var(--accent); }
+  .hero-sub{
+    margin-top:22px; font-size:17px; color:var(--text-muted); max-width:52ch;
+  }
+  .hero-cta{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:999px; font-size:14.5px; font-weight:600;
+    border:1px solid transparent; cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-primary{ background:var(--accent); color:#0F1512; }
+  .btn-primary:hover{ transform:translateY(-2px); background:var(--accent-hi); }
+  .btn-ghost{ border-color:var(--border); color:var(--text); background:transparent; }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+  /* KPI ticker — signature element: a scorecard readout pulled straight
+     from the resume's own metrics, styled like a live BI dashboard strip */
+  .kpi-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .kpi-card-head{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px; border-bottom:1px solid var(--border);
+    background:var(--surface-hi);
+  }
+  .kpi-card-head .lamp{ width:8px; height:8px; border-radius:50%; }
+  .lamp.g{ background:#6FBE8E; } .lamp.a{ background:#D9B872; } .lamp.r{ background:#D98484; }
+  .kpi-card-head span{
+    margin-left:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-faint);
+    letter-spacing:.04em;
+  }
+  .kpi-rows{ padding:6px 0; }
+  .kpi-row{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:14px 20px; border-bottom:1px solid var(--border);
+  }
+  .kpi-row:last-child{ border-bottom:none; }
+  .kpi-label{ font-size:13px; color:var(--text-muted); }
+  .kpi-value{ font-family:'JetBrains Mono',monospace; font-weight:600; font-size:20px; color:var(--accent-gold); }
+
+  /* ---------------- SECTION HEADERS ---------------- */
+  .section-head{ margin-bottom:48px; max-width:640px; }
+  .section-head h2{ font-size:clamp(26px,3vw,34px); font-weight:600; }
+  .section-head p{ color:var(--text-muted); margin-top:12px; font-size:15.5px; }
+
+  /* ---------------- ABOUT ---------------- */
+  #about{ border-top:1px solid var(--border); }
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; }
+  .about-body p{ color:var(--text-muted); font-size:15.5px; margin:0 0 16px; }
+  .about-body p:last-child{ margin-bottom:0; }
+  .fact-list{ display:flex; flex-direction:column; gap:16px; }
+  .fact{ border-left:2px solid var(--border); padding-left:16px; }
+  .fact:hover{ border-color:var(--accent); }
+  .fact-k{ font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-faint); }
+  .fact-v{ font-size:14.5px; margin-top:4px; color:var(--text); }
+
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------------- SKILLS ---------------- */
+  #skills{ background:var(--bg-soft); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .skill-groups{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .skill-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:26px 24px;
+  }
+  .skill-card h3{ font-size:15px; font-weight:600; margin-bottom:4px; }
+  .skill-card .skill-index{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); margin-bottom:14px; display:block; }
+  .badge-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .badge{
+    font-size:12.5px; padding:6px 12px; border-radius:6px;
+    background:var(--surface-hi); border:1px solid var(--border); color:var(--text-muted);
+    font-family:'JetBrains Mono',monospace;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .badge:hover{ border-color:var(--accent); color:var(--accent-hi); }
+  @media (max-width:820px){ .skill-groups{ grid-template-columns:1fr; } }
+
+  /* ---------------- PROJECTS ---------------- */
+  .project-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    margin-bottom:26px; overflow:hidden; box-shadow:var(--shadow);
+  }
+  .project-titlebar{
+    display:flex; align-items:center; gap:8px;
+    padding:11px 18px; background:var(--surface-hi); border-bottom:1px solid var(--border);
+  }
+  .project-titlebar .lamp{ width:8px; height:8px; border-radius:50%; }
+  .project-titlebar span.path{
+    margin-left:6px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-faint);
+  }
+  .project-body{ padding:28px; display:grid; grid-template-columns:1.4fr 1fr; gap:32px; }
+  .project-body h3{ font-size:20px; font-weight:600; }
+  .project-problem{ color:var(--text-muted); font-size:14.5px; margin-top:10px; }
+  .project-problem b{ color:var(--text); font-weight:600; }
+  .project-stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .project-links{ display:flex; gap:12px; margin-top:20px; }
+  .project-links a{
+    font-size:13px; font-weight:600; color:var(--accent);
+    border-bottom:1px solid transparent; transition:border-color .2s ease;
+  }
+  .project-links a:hover{ border-color:var(--accent); }
+  .impact-list{ display:flex; flex-direction:column; gap:12px; }
+  .impact-list li{
+    font-size:13.5px; color:var(--text-muted); padding-left:20px; position:relative;
+  }
+  .impact-list li::before{
+    content:"→"; position:absolute; left:0; color:var(--accent); font-family:'JetBrains Mono',monospace;
+  }
+  .impact-metric{ color:var(--accent-gold); font-weight:600; font-family:'JetBrains Mono',monospace; }
+  @media (max-width:820px){ .project-body{ grid-template-columns:1fr; } }
+
+  /* Suggested / next-build projects (Kaggle-sourced practice projects) */
+  .practice-note{
+    display:flex; align-items:flex-start; gap:10px;
+    background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius);
+    padding:16px 18px; margin-bottom:28px; font-size:13.5px; color:var(--text-muted);
+  }
+  .practice-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .practice-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; transition:border-color .2s ease, transform .2s ease;
+  }
+  .practice-card:hover{ border-color:var(--accent); transform:translateY(-3px); }
+  .practice-tag{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--accent-2); background:color-mix(in srgb, var(--accent-2) 14%, transparent);
+    padding:3px 9px; border-radius:5px; display:inline-block; margin-bottom:12px;
+  }
+  .practice-card h4{ font-size:15.5px; font-weight:600; }
+  .practice-card p{ font-size:13.5px; color:var(--text-muted); margin:8px 0 14px; }
+  .practice-card .ds-link{ font-size:12.5px; font-weight:600; color:var(--accent); }
+  @media (max-width:820px){ .practice-grid{ grid-template-columns:1fr; } }
+
+  /* ---------------- EXPERIENCE (timeline) ---------------- */
+  #experience{ background:var(--bg-soft); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .timeline{ position:relative; padding-left:34px; }
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--border);
+  }
+  .tl-item{ position:relative; padding-bottom:44px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-34px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:var(--bg-soft); border:2px solid var(--accent);
+  }
+  .tl-role{ font-size:17px; font-weight:600; }
+  .tl-meta{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-faint); margin-top:4px; }
+  .tl-bullets{ margin-top:14px; display:flex; flex-direction:column; gap:9px; }
+  .tl-bullets li{ font-size:14px; color:var(--text-muted); padding-left:18px; position:relative; }
+  .tl-bullets li::before{ content:"–"; position:absolute; left:0; color:var(--accent); }
+  .tl-bullets b{ color:var(--accent-gold); font-family:'JetBrains Mono',monospace; font-weight:600; }
+
+  /* ---------------- EDUCATION strip ---------------- */
+  .edu-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:8px; }
+  .edu-card{ border:1px solid var(--border); border-radius:var(--radius); padding:20px; background:var(--surface); }
+  .edu-card h4{ font-size:14.5px; font-weight:600; }
+  .edu-card p{ font-size:13px; color:var(--text-muted); margin:6px 0 0; }
+  @media (max-width:820px){ .edu-grid{ grid-template-columns:1fr; } }
+
+  /* ---------------- CONTACT / FOOTER ---------------- */
+  footer{ padding:80px 0 40px; }
+  .contact-inner{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:32px;
+    padding-bottom:48px; border-bottom:1px solid var(--border);
+  }
+  .contact-inner h2{ font-size:clamp(26px,4vw,42px); max-width:11ch; }
+  .contact-links{ display:flex; flex-direction:column; gap:10px; }
+  .contact-links a{
+    font-size:15px; color:var(--text-muted); display:flex; align-items:center; gap:10px;
+  }
+  .contact-links a:hover{ color:var(--accent); }
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center; padding-top:28px; flex-wrap:wrap; gap:16px;
+  }
+  .foot-bottom p{ font-size:13px; color:var(--text-faint); margin:0; }
+  .foot-socials{ display:flex; gap:20px; }
+  .foot-socials a{ font-size:13px; color:var(--text-muted); }
+  .foot-socials a:hover{ color:var(--accent); }
+
+  /* fade-in-on-scroll utility */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">MAYUR<span class="dot">.</span>G</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button class="nav-toggle-mobile" id="mobileToggle" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal in">
+        <p class="eyebrow">Product Analyst · Pricing Operations</p>
+        <h1>Turning pipeline &amp; pricing data into decisions <span class="accent-word">leadership actually acts on.</span></h1>
+        <p class="hero-sub">
+          3+ years across analytics, pricing operations, and Agile-aligned reporting in B2B commercial
+          environments — building SQL-backed dashboards, running A/B tests on go-to-market motions, and
+          translating SKU-level data into pricing and roadmap calls. Research-trained (M.Tech, Elsevier-published),
+          based in Kannur, Kerala — open to relocation or remote.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="assets/Mayur_G_Resume.pdf" class="btn btn-ghost" download>Download Résumé</a>
+        </div>
+      </div>
+
+      <!-- Signature element: live scorecard pulled from resume metrics -->
+      <div class="kpi-card reveal in">
+        <div class="kpi-card-head">
+          <span class="lamp r"></span><span class="lamp a"></span><span class="lamp g"></span>
+          <span>scorecard.live — MBR snapshot</span>
+        </div>
+        <div class="kpi-rows">
+          <div class="kpi-row"><span class="kpi-label">Report turnaround cut</span><span class="kpi-value">40%</span></div>
+          <div class="kpi-row"><span class="kpi-label">A/B-tested conversion lift</span><span class="kpi-value">64%</span></div>
+          <div class="kpi-row"><span class="kpi-label">Enrolment funnel uplift</span><span class="kpi-value">25%</span></div>
+          <div class="kpi-row"><span class="kpi-label">SKU–revenue correlation</span><span class="kpi-value">r = 0.53</span></div>
+          <div class="kpi-row"><span class="kpi-label">Re-engagement improvement</span><span class="kpi-value">22%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2 style="font-size:clamp(24px,3vw,32px);">Analytics grounded in pricing &amp; commercial operations</h2>
+      </div>
+      <div class="reveal about-grid" style="grid-template-columns:1.3fr 1fr; gap:40px;">
+        <div class="about-body">
+          <p>
+            I work at the intersection of data analysis and commercial operations — building the SQL queries,
+            Power BI models, and Excel workflows that let pricing, sales, and product teams see what's actually
+            happening in their pipeline, and act on it before the next MBR.
+          </p>
+          <p>
+            My background spans SKU and PLM operations, competitive pricing analysis, CRM data management, and
+            go-to-market reporting, backed by a research foundation (M.Tech, Elsevier &amp; IJARSE published) that
+            keeps me rigorous about what a correlation is actually telling me.
+          </p>
+        </div>
+        <div class="fact-list">
+          <div class="fact"><div class="fact-k">Based in</div><div class="fact-v">Kannur, Kerala, IN</div></div>
+          <div class="fact"><div class="fact-k">Open to</div><div class="fact-v">Relocation / Remote</div></div>
+          <div class="fact"><div class="fact-k">Core tools</div><div class="fact-v">SQL · Power BI · DAX · Advanced Excel</div></div>
+          <div class="fact"><div class="fact-k">Certification</div><div class="fact-v">Data Analyst, ExcelR Solutions (2025)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Skills Matrix</p>
+        <h2>The stack behind every dashboard</h2>
+        <p>Grouped the way I actually use them — for analysis, for product &amp; pricing operations, and for getting the work in front of stakeholders.</p>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-card reveal">
+          <h3>Analytics &amp; BI</h3>
+          <span class="skill-index">01 / query &amp; model</span>
+          <div class="badge-row">
+            <span class="badge">SQL</span><span class="badge">Power BI</span><span class="badge">DAX</span>
+            <span class="badge">Advanced Excel</span><span class="badge">Power Query</span><span class="badge">XLOOKUP</span>
+            <span class="badge">Tableau</span><span class="badge">ETL Pipelines</span><span class="badge">A/B Testing</span>
+            <span class="badge">Correlation &amp; Trend Analysis</span><span class="badge">Report Automation</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Product &amp; Pricing Ops</h3>
+          <span class="skill-index">02 / decide &amp; price</span>
+          <div class="badge-row">
+            <span class="badge">PLM</span><span class="badge">SKU Creation</span><span class="badge">Pricing Analysis</span>
+            <span class="badge">SAP</span><span class="badge">SFDC</span><span class="badge">Portfolio Optimisation</span>
+            <span class="badge">Competitive Pricing</span><span class="badge">GTM Analytics</span><span class="badge">CRM Data</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Methodology &amp; Collaboration</h3>
+          <span class="skill-index">03 / report &amp; align</span>
+          <div class="badge-row">
+            <span class="badge">Agile Workflows</span><span class="badge">MBR / QBR</span><span class="badge">KPI Scorecards</span>
+            <span class="badge">Process Improvement</span><span class="badge">Data Governance</span><span class="badge">Stakeholder Mgmt</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Featured Projects</p>
+        <h2>Work built on real pipeline &amp; pricing data</h2>
+        <p>Three projects delivered on the job, plus a working list of public datasets I'm using to keep building in the open.</p>
+      </div>
+
+      <!-- Project 1 -->
+      <article class="project-card reveal">
+        <div class="project-titlebar">
+          <span class="lamp r" style="background:#D98484;"></span><span class="lamp a" style="background:#D9B872;"></span><span class="lamp g" style="background:#6FBE8E;"></span>
+          <span class="path">dashboard / student-enrolment-funnel</span>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>Student Enrolment Funnel Dashboard</h3>
+            <p class="project-problem">
+              <b>Problem:</b> Leadership couldn't see where prospective students were dropping off in the enrolment
+              funnel, or which outreach channel actually converted them.
+              <br><b>Solution:</b> A 5-table Power BI data model fed by an ETL pipeline in Power Query, with A/B-tested
+              messaging layered on top of the weakest funnel stage.
+            </p>
+            <div class="project-stack">
+              <span class="badge">Power BI</span><span class="badge">SQL</span><span class="badge">ETL</span><span class="badge">DAX</span><span class="badge">Excel</span>
+            </div>
+            <div class="project-links">
+              <a href="#" aria-disabled="true">View Live Dashboard →</a>
+              <a href="#" aria-disabled="true">View Repo →</a>
+            </div>
+          </div>
+          <ul class="impact-list">
+            <li>Identified a <span class="impact-metric">38%</span> drop-off at a single funnel stage using the data model</li>
+            <li>A/B tested outreach messaging against that stage directly</li>
+            <li>Delivered a <span class="impact-metric">25%</span> conversion uplift in Q1</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card reveal">
+        <div class="project-titlebar">
+          <span class="lamp r" style="background:#D98484;"></span><span class="lamp a" style="background:#D9B872;"></span><span class="lamp g" style="background:#6FBE8E;"></span>
+          <span class="path">dashboard / crm-pipeline-pricing</span>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>Sales CRM Pipeline &amp; Pricing Analytics</h3>
+            <p class="project-problem">
+              <b>Problem:</b> A 500-lead pipeline spread across 5 stages had no single view linking deal velocity,
+              region, and pricing to revenue outcomes.
+              <br><b>Solution:</b> SQL-mapped the full pipeline and built a pricing-aligned KPI dashboard tracking
+              conversion and velocity by region, then targeted re-engagement campaigns off the weak spots it exposed.
+            </p>
+            <div class="project-stack">
+              <span class="badge">SQL</span><span class="badge">Power BI</span><span class="badge">Excel</span><span class="badge">Data Modelling</span>
+            </div>
+            <div class="project-links">
+              <a href="#" aria-disabled="true">View Live Dashboard →</a>
+              <a href="#" aria-disabled="true">View Repo →</a>
+            </div>
+          </div>
+          <ul class="impact-list">
+            <li>Mapped and modelled a <span class="impact-metric">500-lead</span> pipeline across 5 stages</li>
+            <li>Built a pricing-aligned KPI dashboard by region &amp; deal velocity</li>
+            <li>Re-engagement campaigns lifted response by <span class="impact-metric">22%</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card reveal">
+        <div class="project-titlebar">
+          <span class="lamp r" style="background:#D98484;"></span><span class="lamp a" style="background:#D9B872;"></span><span class="lamp g" style="background:#6FBE8E;"></span>
+          <span class="path">analysis / retail-sku-portfolio</span>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>Retail SKU Portfolio Performance Analysis</h3>
+            <p class="project-problem">
+              <b>Problem:</b> A 400-store retail portfolio needed a defensible view of which SKU segments and margin
+              bands actually drove revenue, to guide pricing mix decisions.
+              <br><b>Solution:</b> Correlation and pivot-table analysis across the full store portfolio, segmented by
+              SKU and margin band, translated into pricing-mix and roadmap recommendations.
+            </p>
+            <div class="project-stack">
+              <span class="badge">Excel</span><span class="badge">Correlation</span><span class="badge">Pivot Tables</span><span class="badge">Roadmap Insights</span>
+            </div>
+            <div class="project-links">
+              <a href="#" aria-disabled="true">View Live Dashboard →</a>
+              <a href="#" aria-disabled="true">View Repo →</a>
+            </div>
+          </div>
+          <ul class="impact-list">
+            <li>Analysed a <span class="impact-metric">400-store</span> portfolio by SKU segment &amp; margin band</li>
+            <li>Found an <span class="impact-metric">r = 0.53</span> correlation between SKU segment and revenue</li>
+            <li>Delivered pricing-mix &amp; roadmap recommendations to stakeholders</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Suggested next projects — real public datasets matched to this profile -->
+      <div style="margin-top:60px;">
+        <div class="section-head reveal" style="margin-bottom:24px;">
+          <p class="eyebrow">Next Up / Building In Public</p>
+          <h2 style="font-size:22px;">Public datasets, chosen for this profile</h2>
+        </div>
+        <div class="practice-note reveal">
+          <span class="mono" style="color:var(--accent);">i</span>
+          <span>
+            Real-world, publicly available datasets picked to extend the pricing &amp; SKU-analytics work above.
+            Each is a genuine business problem you can pull from Kaggle and rebuild end-to-end in SQL + Excel/Power BI —
+            no Python required — swap in your own repo/dashboard links as you ship them.
+          </span>
+        </div>
+        <div class="practice-grid">
+          <div class="practice-card reveal">
+            <span class="practice-tag">Pricing</span>
+            <h4>Retail Price Optimization</h4>
+            <p>Model price elasticity and margin impact for a retail SKU set — a direct extension of the SKU portfolio project, this time testing "what if price moved" rather than just describing the past.</p>
+            <a class="ds-link mono" href="https://www.kaggle.com/datasets/sriharshaeedala/retail-price-optimization" target="_blank" rel="noopener">Dataset: Retail Price Optimization (Kaggle) →</a>
+          </div>
+          <div class="practice-card reveal">
+            <span class="practice-tag">GTM / Sales</span>
+            <h4>Superstore Sales &amp; Profit</h4>
+            <p>Region, category and discount-level profitability analysis — build the regional KPI dashboard and flag which discount bands are quietly eating margin.</p>
+            <a class="ds-link mono" href="https://www.kaggle.com/datasets/vivek468/superstore-dataset-final" target="_blank" rel="noopener">Dataset: Sample Superstore (Kaggle) →</a>
+          </div>
+          <div class="practice-card reveal">
+            <span class="practice-tag">CRM / Retention</span>
+            <h4>Telco Customer Churn</h4>
+            <p>Segment customers by churn risk and contract/pricing tier — a natural pair with the CRM pipeline project, aimed at retention instead of acquisition.</p>
+            <a class="ds-link mono" href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn" target="_blank" rel="noopener">Dataset: Telco Customer Churn (Kaggle) →</a>
+          </div>
+          <div class="practice-card reveal">
+            <span class="practice-tag">E-commerce Pricing</span>
+            <h4>Olist Brazilian E-Commerce</h4>
+            <p>Full order-to-delivery dataset with real pricing, freight and review data — enough depth to model how price and delivery time together move customer satisfaction.</p>
+            <a class="ds-link mono" href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Dataset: Olist E-Commerce (Kaggle) →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Professional Experience</p>
+        <h2>Where the numbers above came from</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-role">Academic Counsellor — Data &amp; Sales Analytics</div>
+          <div class="tl-meta">Masai School · 06/2025 – 05/2026</div>
+          <ul class="tl-bullets">
+            <li>Managed enrolment pipeline data in Excel &amp; CRM; ran Agile-style sprint reviews on drop-off interventions, lifting conversion by <b>~25%</b>.</li>
+            <li>Built Power BI scorecards (DAX measures, 5-table data model) for MBR/QBR leadership reporting; cut report turnaround by <b>40%</b>.</li>
+            <li>Ran A/B tests on outreach messaging (email, WhatsApp, calls); winning variant drove <b>64%</b> more conversions across 1,240 leads.</li>
+            <li>Queried CRM via SQL and built ETL workflows in Power Query; kept data accurate across 6 weekly KPI reports for senior stakeholders.</li>
+            <li>Collaborated cross-functionally with marketing &amp; academic teams to align go-to-market outreach with student success metrics.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-role">Inside Sales Executive — Analytics &amp; Pipeline Ops</div>
+          <div class="tl-meta">BiotecNika Info Labs · Nozomi Enterprises (Contract) · 12/2023 – 03/2025</div>
+          <ul class="tl-bullets">
+            <li>Designed Excel KPI dashboards (Pivot, Power Query) tracking call volumes, lead stages &amp; revenue forecasts; raised lead-to-close ratio <b>18%</b>.</li>
+            <li>Applied funnel &amp; data modelling analysis to find pipeline bottlenecks; targeted follow-up campaigns improved re-engagement by <b>22%</b>.</li>
+            <li>Analysed cold outreach data (open rates, connect rates) to optimise sequences; improved response rates <b>15%</b> across 500+ contacts.</li>
+            <li>Segmented customer profiles via CRM analytics; supported pricing and portfolio decisions with structured market-trend data.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-role">Business Development Executive</div>
+          <div class="tl-meta">Silveor Optimist Outsourcing Pvt. Ltd. · 04/2023 – 10/2023</div>
+          <ul class="tl-bullets">
+            <li>Tracked B2B lead quality metrics &amp; campaign KPIs for US clients; used email click/open data to iterate outreach strategy and improve ROI.</li>
+            <li>Collaborated cross-functionally on go-to-market positioning; delivered performance insights that refined brand and lead-conversion strategy.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:64px;">
+        <div class="section-head reveal" style="margin-bottom:24px;">
+          <p class="eyebrow">Education &amp; Certifications</p>
+          <h2 style="font-size:22px;">Research foundation behind the analysis</h2>
+        </div>
+        <div class="edu-grid">
+          <div class="edu-card reveal">
+            <h4>Data Analyst Certification</h4>
+            <p>ExcelR Solutions, Bangalore — 2025</p>
+          </div>
+          <div class="edu-card reveal">
+            <h4>M.Tech — Industrial Nano Biotechnology</h4>
+            <p>Srinivas University · CGPA 8.6 · 2019</p>
+          </div>
+          <div class="edu-card reveal">
+            <h4>B.Tech — Nanotechnology</h4>
+            <p>Srinivas Institute of Technology, VTU · 2017</p>
+          </div>
+        </div>
+        <p style="margin-top:20px; font-size:13px; color:var(--text-faint);">
+          Publications: Elsevier, <em>Materials Today</em> (2019) · IJARSE (2018) — experimental data analysis &amp; sensor performance research.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / FOOTER ============ -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <h2>Let's talk pricing, pipelines, or your next dashboard.</h2>
+        <div class="contact-links">
+          <a href="mailto:mayurgt@gmail.com">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            mayurgt@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5A5 5 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            linkedin.com/in/your-profile
+          </a>
+          <a href="https://github.com/your-username" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3 0 6-2 6-5.5.1-1.3-.4-2.6-1.3-3.6.4-1.3.4-2.6 0-3.9 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6.5 2.7 5.4 3 5.4 3c-.4 1.3-.4 2.6 0 3.9-.9 1-1.4 2.3-1.3 3.6 0 3.5 3 5.5 6 5.5-.4.5-.7 1-.8 1.6-.2.6-.2 1.3 0 2V21"/></svg>
+            github.com/your-username
+          </a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 Mayur G. Built with plain HTML, CSS &amp; JS.</p>
+        <div class="foot-socials">
+          <a href="assets/Mayur_G_Resume.pdf" download>Download Résumé</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Theme toggle — swaps a data attribute; all colors derive from CSS variables above
+  const root = document.body;
+  const themeBtn = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const sunPath = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>';
+  const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+  function applyTheme(mode){
+    root.setAttribute('data-theme', mode);
+    themeIcon.innerHTML = mode === 'dark' ? moonPath : sunPath;
+    localStorage && localStorage.setItem && (()=>{ try{ localStorage.setItem('portfolio-theme', mode); }catch(e){} })();
+  }
+
+  let saved = 'dark';
+  try{ saved = localStorage.getItem('portfolio-theme') || 'dark'; }catch(e){}
+  applyTheme(saved);
+
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  // Mobile nav toggle
+  const mobileBtn = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+  mobileBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
